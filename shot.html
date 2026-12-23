@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#fff"><div id=h></div><script>
+const k=new URLSearchParams(location.search).get('p'),H=+new URLSearchParams(location.search).get('h')||4000;
+const r=h.attachShadow({mode:'closed'}),w=ms=>new Promise(s=>setTimeout(s,ms));document.title='wait';h.style.cssText=`position:relative;height:${H}px;width:1800px`;
+async function go(W,V,x){const f=document.createElement('iframe');f.style.cssText=`position:absolute;top:0;left:${x}px;border:0;width:${W}px;height:${V}px`;r.append(f);f.src='/'+k+'/';await new Promise(s=>f.onload=s);await w(1200);const d=f.contentDocument,n=f.contentWindow;
+d.querySelectorAll('img[loading]').forEach(i=>i.loading='eager');const T=d.documentElement.scrollHeight;for(let y=0;y<T;y+=600){n.scrollTo(0,y);await w(120)}n.scrollTo(0,0);await w(900);
+const e=[...d.querySelectorAll('header,section,main>*,body>*,[class*=hero],[class*=hero] *')].filter(z=>{const c=n.getComputedStyle(z);return c.display!='inline'&&c.display!='none'&&z.offsetHeight>250});const q=e.map(z=>z.offsetHeight);e.forEach((z,i)=>{z.style.setProperty('min-height','0','important');z.style.setProperty('max-height','none','important');z.style.setProperty('height',q[i]+'px','important')});f.style.height=H+'px';await w(600)}
+Promise.all([go(1374,859,0),go(412,860,1384)]).then(()=>document.title='done');
+</script>
